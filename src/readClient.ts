@@ -119,7 +119,12 @@ export class YmcsReadClient {
     });
   }
 
-  /** Accessories (handsets, expansion modules) attached to a device. */
+  /**
+   * Accessories (handsets, expansion modules) attached to a device. ⚠️ An empty list does not mean
+   * nothing is attached: every W70B DECT base in one enterprise (14 bases, firmware 146.85.0.20
+   * through 146.87.0.30) answered `[]`, including one with two paired, working handsets (verified
+   * live 2026-10-22). Do not use this to count DECT handsets.
+   */
   async listDeviceParts(deviceId: string, opts: ListOptions = {}): Promise<Rec[]> {
     return listEndpoint(this.#http, `/v2/dm/devices/${segment('deviceId', deviceId)}/listParts`, opts);
   }

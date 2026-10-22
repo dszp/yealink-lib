@@ -377,9 +377,14 @@ export class YmcsWriteClient {
   // ── Diagnosis (all answer a diagnosisId to poll with the read client) ─────────
 
   /**
-   * Options per the reference: `networkInterface` (`'wan'`), `type`, `duration` in seconds. The
-   * server validates `duration` against values it does not document: 60 answers 400 code
-   * `800007`; the reference's example uses 180.
+   * `opts` is not optional in practice: the server requires `networkInterface` and `duration`, and
+   * answers 400 code `900400` ("Cannot be null") naming whichever is missing (verified live
+   * 2026-10-22).
+   * - `networkInterface`: a name from `YmcsReadClient.getNetworkInterfaces`, usually `'wan'`.
+   * - `duration`: maximum capture length in seconds, 180–3600. 60 answers 400 code `800007`; 240
+   *   was accepted. `stopPacketCapture` may end the capture sooner.
+   * - `type` (optional): 0 custom (with `filter`), 1 SIP/H.245/H.225, 2 RTP, 3 everything but RTP.
+   *   Type 1 matches SIP by port, so it captures nothing from a device signalling over TLS.
    */
   async startPacketCapture(deviceId: string, opts: Rec = {}): Promise<DiagnosisStarted> {
     return this.#put(`/v2/dm/devices/${segment('deviceId', deviceId)}/startPacketCapture`, opts);

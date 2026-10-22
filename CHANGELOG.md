@@ -5,6 +5,15 @@ All notable changes to `@dszp/yealink-lib` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Documented that `startPacketCapture` requires `networkInterface` and `duration` (180–3600
+  seconds), and that capture type 1 sees no SIP from a device using TLS. Doc-only change.
+- Documented that `listDeviceParts` answered an empty list for every W70B DECT base tested,
+  including one with paired handsets, so it cannot count DECT handsets. Doc-only change.
+
 ## [0.1.2] — 2026-09-25
 
 ### Changed
