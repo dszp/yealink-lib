@@ -51,6 +51,7 @@ describe('GET reads', () => {
     ['getGroupConfig', ['cfg-1'], '/v2/dm/groupConfigs/cfg-1'],
     ['getFirmware', ['fw-1'], '/v2/dm/firmwares/fw-1'],
     ['getDiagnosisStatus', ['diag-1'], '/v2/dm/diagnosis/diag-1/status'],
+    ['getCallQuality', ['qoe-1'], '/v2/dm/qoe/qoe-1'],
     ['getRpsDevice', ['rps-1'], '/v2/rps/devices/rps-1'],
     ['getRpsServer', ['srv-1'], '/v2/rps/servers/srv-1'],
   ] as const)('%s → GET %s', async (method, args, path) => {
@@ -96,6 +97,7 @@ describe('POST list reads', () => {
     ['listGroupConfigs', '/v2/dm/listGroupConfigs'],
     ['listFirmwares', '/v2/dm/listFirmwares'],
     ['listAlarms', '/v2/dm/listAlarms'],
+    ['listCallQuality', '/v2/dm/listQoes'],
     ['listOperationLogs', '/v2/dm/listOpLogs'],
     ['listRpsDevices', '/v2/rps/listDevices'],
     ['listRpsServers', '/v2/rps/listServers'],

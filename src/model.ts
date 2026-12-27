@@ -120,6 +120,68 @@ export interface YmcsAlarm extends Rec {
   firstAlarmTime?: number;
 }
 
+/**
+ * Filter for `listCallQuality`. Times are epoch milliseconds.
+ *
+ * ⚠️ Yealink's reference also lists `mac`, but the server answers 500 after about 20 seconds whenever it
+ * is sent, in every MAC format (verified live 2026-12-27). Filter by site, then match `mac` on the results.
+ */
+export interface CallQualityFilter extends Rec {
+  siteIds?: string[];
+  startTime?: number;
+  endTime?: number;
+}
+
+/**
+ * One phone's quality report for one call, as `listCallQuality` returns it.
+ *
+ * ⚠️ `duration` is in SECONDS on every call checked (verified live 2026-12-27), although Yealink's
+ * reference says milliseconds. `endTime - startTime` is in milliseconds and avoids the question.
+ */
+export interface YmcsCallQuality extends Rec {
+  id: string;
+  mac?: string;
+  modelName?: string;
+  firmwareVersion?: string;
+  siteName?: string;
+  username?: string;
+  /** Yealink's verdict. Upper case here (`GOOD`), lower case in the detail (`good`): compare case-insensitively. */
+  quality?: string;
+  startTime?: number;
+  endTime?: number;
+  duration?: number;
+}
+
+/**
+ * The full report from `getCallQuality`. `in*` fields describe audio the phone RECEIVED.
+ *
+ * ⚠️ `out*` fields are mostly unusable: the `out` jitter, loss, delay and listening MOS were 0 on all 143 reports
+ * checked (a W70B base and two SIP-T33G phones; verified live 2026-12-27), so a 0 there is "not
+ * reported", not "no loss". The exception is `outReceivePacketTotal`.
+ */
+export interface YmcsCallQualityDetail extends YmcsCallQuality {
+  callId?: string;
+  isCaller?: boolean;
+  /** Milliseconds. */
+  inJitterAvg?: number;
+  inJitterMax?: number;
+  /** A fraction: 0.0078 is 0.78%. */
+  inLossRateAvg?: number;
+  inLossRateMax?: number;
+  /** Packets lost on the way to the phone. */
+  inLossTotal?: number;
+  inListenMosAvg?: number;
+  inListenMosMin?: number;
+  inReceivePacketTotal?: number;
+  inPayloadName?: string;
+  /**
+   * Despite the name, this behaves as the number of packets the phone SENT: on healthy calls it matched
+   * the count a phone server received from that phone to within 1%. Below `inReceivePacketTotal` by more
+   * than a few percent, the phone itself sent too little audio.
+   */
+  outReceivePacketTotal?: number;
+}
+
 export interface YmcsOperationLog extends Rec {
   module?: string;
   operationObject?: string;

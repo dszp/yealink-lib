@@ -16,6 +16,7 @@
 import { YmcsHttp, type YmcsConfig, type RequestOptions } from './http.js';
 import { listAll, MAX_DEVICES_PAGE_SIZE, MAX_PAGE_SIZE, type PageRequest } from './paginate.js';
 import type {
+  CallQualityFilter,
   DeviceFilter,
   DeviceIdLookup,
   DeviceType,
@@ -23,6 +24,8 @@ import type {
   Rec,
   YmcsAlarm,
   YmcsBoundAccount,
+  YmcsCallQuality,
+  YmcsCallQualityDetail,
   YmcsDevice,
   YmcsDeviceGroup,
   YmcsDiagnosisStatus,
@@ -230,6 +233,21 @@ export class YmcsReadClient {
   /** Filter: `{ deviceType?, mac? }`. */
   async listAlarms(opts: ListOptions<{ deviceType?: DeviceType; mac?: string } & Rec> = {}): Promise<YmcsAlarm[]> {
     return listEndpoint(this.#http, '/v2/dm/listAlarms', opts);
+  }
+
+  /**
+   * Call-quality reports the phones uploaded (`/v2/dm/listQoes`). Filter:
+   * `{ siteIds?, startTime?, endTime? }`; not `mac`, which the server fails on (see
+   * {@link CallQualityFilter}). Can take 10 seconds or more. A call with no report is missing, not good:
+   * do not read an empty list as "no calls". These records name callers, so treat them as customer data.
+   */
+  async listCallQuality(opts: ListOptions<CallQualityFilter> = {}): Promise<YmcsCallQuality[]> {
+    return listEndpoint(this.#http, '/v2/dm/listQoes', opts);
+  }
+
+  /** One report in full, with jitter, loss, MOS and packet counts (`/v2/dm/qoe/{id}`). */
+  async getCallQuality(qualityId: string): Promise<YmcsCallQualityDetail> {
+    return this.#get(`/v2/dm/qoe/${segment('qualityId', qualityId)}`);
   }
 
   /** Filter: `{ startTime?, endTime? }` as epoch milliseconds. */

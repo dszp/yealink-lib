@@ -7,7 +7,7 @@ Yealink runs two services behind one API, the YMCS Open API V4X, and one set of 
 reaches both:
 
 - **YMCS** (Yealink Management Cloud Service) manages devices after deployment: sites, devices,
-  groups, SIP accounts, configuration templates, firmware, alarms and diagnostics.
+  groups, SIP accounts, configuration templates, firmware, alarms, call-quality reports and diagnostics.
 - **RPS** (Redirect and Provisioning Service) handles zero-touch deployment: it points a device
   at its provisioning server by MAC address the first time the device boots.
 
